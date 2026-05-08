@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Luminor 8 — Guest Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --navy:   #1B2A4A;
+    --gold:   #C9A84C;
+    --gold2:  #E8C96A;
+    --cream:  #F9F6F0;
+    --white:  #FFFFFF;
+    --grey:   #888;
+    --lgrey:  #E8E4DE;
+    --text:   #2C2C2C;
+    --link:   #1A5276;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--cream);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ── LANG SWITCHER ───────────────────────────────────────── */
+  #lang-bar {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--navy);
+    display: flex; justify-content: center; gap: 6px;
+    padding: 10px 16px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.25);
+  }
+  #lang-bar button {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,.25);
+    color: rgba(255,255,255,.65);
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all .2s;
+  }
+  #lang-bar button.active, #lang-bar button:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--navy);
+    font-weight: 500;
+  }
+
+  /* ── HERO ────────────────────────────────────────────────── */
+  .hero {
+    background: var(--navy);
+    padding: 60px 24px 50px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 60% 40%, rgba(201,168,76,.15) 0%, transparent 65%),
+                radial-gradient(ellipse at 20% 80%, rgba(201,168,76,.08) 0%, transparent 55%);
+  }
+  .hero-badge {
+    display: inline-block;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    padding: 5px 16px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    position: relative;
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(40px, 8vw, 68px);
+    font-weight: 300;
+    color: var(--white);
+    letter-spacing: 4px;
+    line-height: 1.1;
+    position: relative;
+  }
+  .hero h1 span { color: var(--gold); font-style: italic; }
+  .hero-sub {
+    color: rgba(255,255,255,.6);
+    font-size: 14px;
+    letter-spacing: 1px;
+    margin-top: 10px;
+    position: relative;
+  }
+  .hero-stars {
+    color: var(--gold);
+    font-size: 18px;
+    margin-top: 16px;
+    position: relative;
+  }
+  .hero-stats {
+    display: flex; justify-content: center; gap: 0;
+    margin-top: 32px;
+    border: 1px solid rgba(201,168,76,.3);
+    border-radius: 12px;
+    max-width: 560px;
+    margin-left: auto; margin-right: auto;
+    overflow: hidden;
+    position: relative;
+  }
+  .hero-stat {
+    flex: 1;
+    padding: 14px 8px;
+    border-right: 1px solid rgba(201,168,76,.2);
+    color: var(--white);
+    text-align: center;
+  }
+  .hero-stat:last-child { border-right: none; }
+  .hero-stat .icon { font-size: 20px; display: block; }
+  .hero-stat .val  { font-size: 13px; color: rgba(255,255,255,.55); margin-top: 3px; }
+
+  /* ── QUICK INFO STRIP ────────────────────────────────────── */
+  .info-strip {
+    background: var(--white);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    border-bottom: 2px solid var(--lgrey);
+  }
+  .info-cell {
+    padding: 18px 20px;
+    border-right: 1px solid var(--lgrey);
+    display: flex; align-items: flex-start; gap: 12px;
+  }
+  .info-cell:last-child { border-right: none; }
+  .info-cell .ico { font-size: 22px; flex-shrink: 0; margin-top: 2px; }
+  .info-cell strong { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--grey); }
+  .info-cell span { font-size: 14px; color: var(--navy); font-weight: 500; }
+
+  /* ── MAIN LAYOUT ─────────────────────────────────────────── */
+  .container { max-width: 820px; margin: 0 auto; padding: 0 20px 60px; }
+
+  /* ── SECTION ─────────────────────────────────────────────── */
+  .section {
+    margin-top: 36px;
+    background: var(--white);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,.06);
+  }
+  .section-head {
+    display: flex; align-items: center; gap: 14px;
+    padding: 18px 22px;
+    background: var(--navy);
+    cursor: pointer;
+    user-select: none;
+    transition: background .2s;
+  }
+  .section-head:hover { background: #243660; }
+  .section-head .s-icon { font-size: 22px; flex-shrink: 0; }
+  .section-head h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; font-weight: 400;
+    color: var(--white); letter-spacing: 1px;
+    flex: 1;
+  }
+  .section-head .chevron {
+    color: var(--gold); font-size: 18px;
+    transition: transform .3s;
+    flex-shrink: 0;
+  }
+  .section-head.open .chevron { transform: rotate(180deg); }
+  .section-body {
+    padding: 22px 24px;
+    display: none;
+    animation: fadeIn .25s ease;
+  }
+  .section-body.open { display: block; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:none; } }
+
+  /* ── SUB-SECTION ─────────────────────────────────────────── */
+  .sub-head {
+    font-size: 12px; text-transform: uppercase; letter-spacing: 2px;
+    color: var(--gold); font-weight: 500;
+    margin: 20px 0 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--lgrey);
+  }
+  .sub-head:first-child { margin-top: 0; }
+
+  /* ── LIST ────────────────────────────────────────────────── */
+  ul.guide-list { list-style: none; padding: 0; }
+  ul.guide-list li {
+    padding: 6px 0 6px 22px;
+    position: relative;
+    border-bottom: 1px solid #F3F0EA;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  ul.guide-list li:last-child { border-bottom: none; }
+  ul.guide-list li::before {
+    content: '›';
+    position: absolute; left: 4px;
+    color: var(--gold); font-size: 16px; line-height: 1.5;
+  }
+  ul.guide-list li strong { color: var(--navy); }
+
+  /* ── LINKS ───────────────────────────────────────────────── */
+  .link-row {
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 14px;
+    margin: 5px 0;
+    background: #F4F1EB;
+    border-radius: 8px;
+    border-left: 3px solid var(--gold);
+    text-decoration: none;
+    color: var(--link);
+    font-size: 13.5px;
+    transition: background .2s;
+  }
+  .link-row:hover { background: #EDE8DE; }
+  .link-row .link-icon { font-size: 16px; flex-shrink: 0; }
+  .link-row .link-label { flex: 1; font-weight: 500; }
+  .link-row .link-url { font-size: 11px; color: var(--grey); }
+  .link-row .arrow { color: var(--gold); font-size: 14px; }
+
+  /* ── ADDRESS BOX ─────────────────────────────────────────── */
+  .address-box {
+    background: linear-gradient(135deg, var(--navy) 0%, #243660 100%);
+    border-radius: 12px;
+    padding: 20px 22px;
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+  .address-box .addr-label {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 2px;
+    color: var(--gold); margin-bottom: 4px;
+  }
+  .address-box .addr-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 400; letter-spacing: 1px;
+  }
+  .address-box .addr-note { font-size: 12px; color: rgba(255,255,255,.55); margin-top: 4px; }
+
+  /* ── RULES GRID ──────────────────────────────────────────── */
+  .rules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+  }
+  .rule-card {
+    background: #F9F6F0;
+    border-radius: 10px;
+    padding: 14px 16px;
+    display: flex; align-items: flex-start; gap: 12px;
+    border: 1px solid var(--lgrey);
+  }
+  .rule-card .r-icon { font-size: 22px; flex-shrink: 0; }
+  .rule-card .r-text { font-size: 13.5px; line-height: 1.5; }
+
+  /* ── AMENITIES ───────────────────────────────────────────── */
+  .amenity-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 8px;
+  }
+  .amenity-pill {
+    background: #F4F1EB;
+    border: 1px solid var(--lgrey);
+    border-radius: 8px;
+    padding: 10px 14px;
+    display: flex; align-items: center; gap: 9px;
+    font-size: 13px;
+  }
+  .amenity-pill span { font-size: 18px; }
+
+  /* ── EMERGENCY ───────────────────────────────────────────── */
+  .emg-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 10px;
+  }
+  .emg-card {
+    border-radius: 10px; padding: 16px;
+    text-align: center;
+  }
+  .emg-card.red   { background: #FDF0F0; border: 1px solid #F5C6C6; }
+  .emg-card.blue  { background: #EFF4FD; border: 1px solid #C6D6F5; }
+  .emg-card.green { background: #EEF8F2; border: 1px solid #B8E4C8; }
+  .emg-card .emg-icon { font-size: 28px; display: block; }
+  .emg-card .emg-num  { font-size: 28px; font-weight: 700; color: var(--navy); font-family: 'Cormorant Garamond', serif; }
+  .emg-card .emg-lbl  { font-size: 12px; color: var(--grey); }
+
+  /* ── LANG SECTIONS ───────────────────────────────────────── */
+  .lang-section { display: none; }
+  .lang-section.active { display: block; }
+
+  /* ── FOOTER ──────────────────────────────────────────────── */
+  footer {
+    background: var(--navy);
+    color: rgba(255,255,255,.45);
+    text-align: center;
+    padding: 28px 20px;
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
+  footer strong { color: var(--gold); }
+
+  /* ── MOBILE ──────────────────────────────────────────────── */
+  @media(max-width:600px){
+    .hero { padding: 44px 16px 36px; }
+    .info-strip { grid-template-columns: 1fr 1fr; }
+    .info-cell { border-bottom: 1px solid var(--lgrey); }
+    #lang-bar { gap: 4px; padding: 8px 10px; }
+    #lang-bar button { padding: 4px 10px; font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LANG BAR -->
+<div id="lang-bar">
+  <button class="active" onclick="setLang('en')">🇬🇧 EN</button>
+  <button onclick="setLang('it')">🇮🇹 IT</button>
+  <button onclick="setLang('de')">🇩🇪 DE</button>
+  <button onclick="setLang('fr')">🇫🇷 FR</button>
+  <button onclick="setLang('es')">🇪🇸 ES</button>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">Como, Lake Como · Italy</div>
+  <h1>LUMINOR <span>8</span></h1>
+  <div class="hero-sub">Brand New Design Apartment · 110 m²</div>
+  <div class="hero-stars">★★★★★ <span style="color:rgba(255,255,255,.5);font-size:13px;"> 4.89 · Guest Favourite</span></div>
+  <div class="hero-stats">
+    <div class="hero-stat"><span class="icon">🛏</span><span class="val">2 Bedrooms</span></div>
+    <div class="hero-stat"><span class="icon">🚿</span><span class="val">2 Bathrooms</span></div>
+    <div class="hero-stat"><span class="icon">👥</span><span class="val">Up to 6</span></div>
+    <div class="hero-stat"><span class="icon">🚗</span><span class="val">2 Parking</span></div>
+  </div>
+</div>
+
+<!-- QUICK INFO -->
+<div class="info-strip">
+  <div class="info-cell"><div class="ico">📍</div><div><strong>Address</strong><span>Via Viganò 8, Como</span></div></div>
+  <div class="info-cell"><div class="ico">🚗</div><div><strong>Car entrance</strong><span>Via Magenta 33</span></div></div>
+  <div class="info-cell"><div class="ico">🔑</div><div><strong>Check-in / out</strong><span>15:00 · 11:00</span></div></div>
+  <div class="info-cell"><div class="ico">📶</div><div><strong>Wi-Fi</strong><span>1 Gbps Fibre</span></div></div>
+</div>
+
+<!-- ═══════════════════ ENGLISH ═══════════════════ -->
+<div class="lang-section active" id="lang-en">
+<div class="container">
+
+  <!-- WELCOME -->
+  <div class="section">
+    <div class="section-head open" onclick="toggle(this)">
+      <span class="s-icon">👋</span><h2>Welcome to Luminor 8</h2><span class="chevron">▾</span>
+    </div>
+    <div class="section-body open">
+      <p style="font-size:15px;line-height:1.8;color:#444;">Welcome! We are delighted to have you as our guest in Como. <strong>Luminor 8</strong> is a brand-new 110 m² apartment in the heart of the city, featuring contemporary design, two bedrooms, two bathrooms, two terraces, and covered parking for two cars. This guide contains everything you need for a perfect stay.</p>
+    </div>
+  </div>
+
+  <!-- ARRIVAL -->
+  <div class="section">
+    <div class="section-head open" onclick="toggle(this)">
+      <span class="s-icon">🚗</span><h2>Arriving & Parking</h2><span class="chevron">▾</span>
+    </div>
+    <div class="section-body open">
+      <div class="address-box">
+        <div class="addr-label">🏠 Apartment address</div>
+        <div class="addr-val">Via Viganò 8, Como</div>
+        <div class="addr-note">Official address of the apartment</div>
+      </div>
+      <div class="address-box" style="margin-top:10px;">
+        <div class="addr-label">🚗 GPS / Navigation — use this for driving</div>
+        <div class="addr-val">Via Magenta 33, Como</div>
+        <div class="addr-note">This address is directly opposite the driveway entrance gate</div>
+      </div>
+      <ul class="guide-list" style="margin-top:14px;">
+        <li>The entrance gate is opened with the <strong>remote control</strong> provided at check-in.</li>
+        <li>The two covered garages are on <strong>level -1</strong>, side by side, each with its own tilting door.</li>
+        <li>One or two garage spaces will be assigned based on your booking. Let us know in advance if you have only one car.</li>
+        <li><strong>Vehicle length up to 4.7 m:</strong> the garage door closes fully. <strong>Over 4.7 m:</strong> the tilting door may not close completely — this is perfectly safe, the building is secure and there is no issue leaving it partially open.</li>
+      </ul>
+      <a class="link-row" href="https://maps.google.com/?q=Via+Magenta+33,+Como" target="_blank">
+        <span class="link-icon">🗺️</span><span class="link-label">Open in Google Maps</span><span class="arrow">→</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- CHECK IN -->
+  <div class="section">
+    <div class="section-head" onclick="toggle(this)">
+      <span class="s-icon">🔑</span><h2>Check-in & Check-out</h2><span class="chevron">▾</span>
+    </div>
+    <div class="section-body">
+      <ul class="guide-list">
+        <li><strong>Check-in:</strong> from 15:00. Early check-in may be possible — please ask in advance.</li>
+        <li><strong>Check-out:</strong> by 11:00. Late checkout subject to availability — please ask.</li>
+        <li>Check-in is done <strong>in person</strong> or via <strong>key box</strong> — the method will be confirmed before your arrival.</li>
+        <li>If you have any issues on arrival, contact us immediately via Airbnb/Booking messages.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- HOUSE RULES -->
+  <div class="section">
+    <div class="section-head" onclick="toggle(this)">
+      <span class="s-icon">📋</span><h2>House Rules</h2><span class="chevron">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="rules-grid">
+        <div class="rule-card"><span class="r-icon">👥</span><div class="r-text"><strong>Max 6 guests.</strong> Only registered guests may stay overnight.</div></div>
+        <div class="rule-card"><span class="r-icon">🚭</span><div class="r-text"><strong>No smoking</strong> anywhere inside, including terraces.</div></div>
+        <div class="rule-card"><span class="r-icon">🎉</span><div class="r-text"><strong>No parties or events.</strong> Quiet hours 22:00–08:00.</div></div>
+        <div class="rule-card"><span class="r-icon">🐾</span><div class="r-text"><strong>No pets</strong> unless agreed in writing beforehand.</div></div>
+        <div class="rule-card"><span class="r-icon">👟</span><div class="r-text"><strong>Shoes:</strong> please remove them at the entrance, or make sure they are thoroughly clean before entering.</div></div>
+        <div class="rule-card"><span class="r-icon">🗑️</span><div class="r-text"><strong>Waste sorting</strong> required. Instructions in the kitchen.</div></div>
+        <div class="rule-card"><span class="r-icon">🛠️</span><div class="r-text"><strong>Report any damage</strong> immediately — we appreciate honesty.</div></div>
+        <div class="rule-card"><span class="r-icon">🧹</span><div class="r-text"><strong>At checkout:</strong> just return the keys — that is all we ask. Any tidying up or rubbish disposal is a nice bonus but absolutely not required. Our cleaning team takes care of everything.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- APARTMENT -->
+  <div class="section">
+    <div class="section-head" onclick="toggle(this)">
+      <span class="s-icon">🏠</span><h2>The Apartment</h2><span class="chevron">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="sub-head">Sleeping</div>
+      <div class="amenity-grid">
+        <div class="amenity-pill"><span>🛏️</span> King-size bed</div>
+        <div class="amenity-pill"><span>🛏️</span> 2 Single beds</div>
+        <div class="amenity-pill"><span>🛋️</span> Sofa bed (5th–6th guest)</div>
+        <div class="amenity-pill"><span>👶</span> Baby cot on request</div>
+      </div>
+      <div class="sub-head">Comfort & Technology</div>
+      <div class="amenity-grid">
+        <div class="amenity-pill"><span>🌡️</span> Underfloor heating</div>
+        <div class="amenity-pill"><span>❄️</span> Air conditioning</div>
+        <div class="amenity-pill"><span>🌬️</span> VMC fresh air system</div>
+        <div class="amenity-pill"><span>📶</span> 1 Gbps Wi-Fi fibre</div>
+        <div class="amenity-pill"><span>📺</span> Smart TV</div>
+        <div class="amenity-pill"><span>🛗</span> Lift access</div>
+      </div>
+      <div class="sub-head">Kitchen</div>
+      <div class="amenity-grid">
+        <div class="amenity-pill"><span>🍳</span> Induction hob</div>
+        <div class="amenity-pill"><span>🥘</span> Oven</div>
+        <div class="amenity-pill"><span>🍽️</span> Dishwasher</div>
+        <div class="amenity-pill"><span>📦</span> Microwave</div>
+        <div class="amenity-pill"><span>☕</span> Coffee machine</div>
+        <div class="amenity-pill"><span>🚫</span> Fully gas-free</div>
+      </div>
+      <div class="sub-head">Outdoor</div>
+      <div class="amenity-grid">
+        <div class="amenity-pill"><span>🌿</span> 2 Terraces</div>
+        <div class="amenity-pill"><span>🚗</span> 2 Covered garages</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRANSPORT -->
+  <div class="section">
+    <div class="section-head" onclick="toggle(this)">
+      <span class="s-icon">🚆</span><h2>Getting Around</h2><span class="chevron">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="sub-head">🚂 Train Stations</div>
+      <ul class="guide-list">
+        <li><strong>Como San Giovanni (Trenitalia / FS)</strong> — main station, 15 min walk or 5 min drive. Direct trains to <strong>Milan Centrale ~40 min</strong>.</li>
+        <li><strong>Como Lago (Trenord / FNM)</strong> — lakeside station, 20 min walk. Trains to <strong>Milan Cadorna ~1 h</strong>.</li>
+      </ul>
+      <a class="link-row" href="https://www.trenitalia.com" target="_blank"><span class="link-icon">🚄</span><span class="link-label">Trenitalia — national trains</span><span class="arrow">→</span></a>
+      <a class="link-row" href="https://www.trenord.it" target="_blank"><span class="link-icon">🚆</span><span class="link-label">Trenord — regional trains</span><span class="arrow">→</span></a>
+
+      <div class="sub-head">🚌 City Buses</div>
+      <ul class="guide-list"><li>ASF Autolinee operates local and regional buses. Bus stop ~2 min walk from the apartment.</li></ul>
+      <a class="link-row" href="https://www.asfautolinee.it" target="_blank"><span class="link-icon">🚌</span><span class="link-label">ASF Autolinee — bus timetables</span><span class="arrow">→</span></a>
+
+      <div class="sub-head">🚕 Taxis</div>
+      <ul class="guide-list">
+        <li><strong>Radio Taxi Como:</strong> +39 031 26.26.26</li>
+        <li>Apps: <strong>itTaxi</strong> and <strong>FREE NOW</strong> both work in Como.</li>
+      </ul>
+
+      <div class="sub-head">⛵ Lake Ferries & Boats</div>
+      <ul class="guide-list"><li>Navigazione Laghi runs scheduled ferries connecting all main lake towns — Bellagio, Varenna, Menaggio, Tremezzo and more.</li></ul>
+      <a class="link-row" href="https://www.navigazionelaghi.it" target="_blank"><span class="link-icon">⛴️</span><span class="link-label">Navigazione Laghi — ferries & timetables</span><span class="arrow">→</span></a>
+
+      <div class="sub-head">🚡 Brunate Funicular</div>
+      <ul class="guide-list"><li>A 7-minute ride from central Como up to hilltop Brunate — spectacular views over the lake and Alps. Stop: <strong>Piazza Alcide De Gasperi, Como</strong>.</li></ul>
+      <a class="link-row" href="https://www.funicolarecomo.it" target="_blank"><span class="link-icon">🚡</span><span class="link-label">Funicolare Como–Brunate — tickets & times</span><span class="arrow">→</span></a>
+    </div>
+  </div>
+
+  <!-- RESTAURANTS -->
+  <div class="section">
+    <div class="section-head" onclick="toggle(this)">
+      <span class="s-icon">🍽️</span><h2>Restaurants & Bars</h2><span class="chevron">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="sub-head">Near the apartment (5–10 min walk)</div>
+      <ul class="guide-list">
+        <li><strong>Ristorante Sociale</strong> — traditional Lombard cuisine, great value</li>
+        <li><strong>Trattoria dei Combattenti</strong> — homestyle local food</li>
+        <li><strong>Tira Mola Meseda</strong> — lively neighbourhood trattoria, excellent food and great atmosphere</li>
+        <li><strong>Er Più</strong> — popular neighbourhood spot</li>
+        <li><strong>Bar Monti</strong> — excellent aperitivo</li>
+        <li><strong>Pasticceria Vago</strong> (Via Leoni) — outstanding pastries and breakfast, a Como institution</li>
+        <li><strong>Granmercato supermarket</strong> — 2 min walk (daily essentials, fresh produce)</li>
+      </ul>
+      <div class="sub-head">City centre & lakefront (15 min walk)</div>
+      <ul class="guide-list">
+        <li><strong>Ristorante Barchetta</strong> — elegant lakefront dining</li>
+        <li><strong>Osteria del Gallo</strong> — wine bar and local dishes</li>
+        <li><strong>Il Solito Posto</strong> — great pasta and regional specialities</li>
+        <li><strong>10 Nodi</strong> — excellent fresh fish and seafood, highly recommended</li>
+        <li><strong>Ristorante Navedano</strong> — fine dining in a park setting</li>
+      </ul>
+      <a class="link-row" href="https://www.thefork.it" target="_blank"><span class="link-icon">📅</span><span class="link-label">TheFork — restaurant bookings</span><span class="arrow">→</span></a>
+    </div>
+  </div>
+
+  <!-- ATTRACTIONS -->
+  <div class="section">
+    <div class="section-head" onclick="toggle(this)">
+      <span class="s-icon">🏞️</span><h2>What to See — Lake Como</h2><span class="chevron">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="sub-head">In Como city</div>
+      <ul class="guide-list">
+        <li><strong>Como Cathedral (Duomo)</strong> — free entry, stunning Gothic-Renaissance façade</li>
+        <li><strong>Villa Olmo</strong> — neoclassical villa with lakeside gardens</li>
+        <li><strong>Lakefront Promenade</strong> — 5 km scenic walk along the lake</li>
+        <li><strong>Brunate village</strong> — via funicular (7 min), panoramic views and hiking trails</li>
+      </ul>
+      <div class="sub-head">Top attractions on the lake</div>
+      <ul class="guide-list">
+        <li><strong>Villa del Balbianello</strong> (Lenno) — iconic film location (James Bond, Star Wars). <em>Advance booking required.</em></li>
+      </ul>
+      <a class="link-row" href="https://www.fondoambiente.it/luoghi/villa-del-balbianello" target="_blank"><span class="link-icon">🏰</span><span class="link-label">Villa del Balbianello — FAI booking</span><span class="arrow">→</span></a>
+      <ul class="guide-list" style="margin-top:8px;">
+        <li><strong>Villa Carlotta</strong> (Tremezzina) — spectacular botanical gardens and art. <em>Booking recommended.</em></li>
+      </ul>
+      <a class="link-row" href="https://www.villacarlotta.it" target="_blank"><span class="link-icon">🌸</span><span class="link-label">Villa Carlotta — tickets & info</span><span class="arrow">→</span></a>
+      <ul class="guide-list" style="margin-top:8px;">
+        <li><strong>Bellagio</strong> — "Pearl of the Lake", 1 h by ferry from Como</li>
+        <li><strong>Varenna</strong> — charming medieval village, perfect day trip</li>
+        <li><strong>Menaggio</strong> — lively town with beaches on the west shore</li>
+      </ul>
+      <div class="sub-head">Events & what's on</div>
+      <a class="link-row" href="https://www.lakecomo.is/events" target="_blank"><span class="link-icon">🗓️</span><span class="link-label">Lake Como events calendar</span><span class="arrow">→</span></a>
+      <a class="link-row" href="https://www.visitcomo.eu" target="_blank"><span class="link-icon">🌐</span><span class="link-label">Visit Como — official tourism</span><span class="arrow">→</span></a>
+    </div>
+  </div>
+
+  <!-- EMERGENCY -->
+  <div class="section">
+    <div class="section-head" onclick="toggle(this)">
+      <span class="s-icon">🆘</span><h2>Emergency Numbers</h2><span class="chevron">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="emg-grid">
+        <div class="emg-card red"><span class="emg-icon">🚨</span><div class="emg-num">112</div><div class="emg-lbl">General Emergency</div></div>
+        <div class="emg-card blue"><span class="emg-icon">🚑</span><div class="emg-num">118</div><div class="emg-lbl">Medical Emergency</div></div>
+        <div class="emg-card red"><span class="emg-icon">🚒</span><div class="emg-num">115</div><div class="emg-lbl">Fire Brigade</div></div>
+        <div class="emg-card blue"><span class="emg-icon">👮</span><div class="emg-num">112</div><div class="emg-lbl">Police / Carabinieri</div></div>
+      </div>
+      <ul class="guide-list" style="margin-top:14px;">
+        <li><strong>Ospedale Sant'Anna (A&amp;E)</strong> — Via Ravona 20, San Fermo della Battaglia · ~10 min drive · Public hospital</li>
+        <li><strong>Ospedale Valduce (A&amp;E)</strong> — Via Dante Alighieri 11, Como · ~5 min drive · Tel: 031 324376</li>
+        <li><strong>Host contact:</strong> message via Airbnb or Booking platform</li>
+      </ul>
+      <div style="margin-top:12px;background:#EFF4FD;border:1px solid #C6D6F5;border-radius:10px;padding:14px 16px;">
+        <div style="font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:#1A5276;font-weight:600;margin-bottom:8px;">🩺 Out-of-Hours GP (Guardia Medica) — ASST Lariana</div>
+        <div style="font-size:13.5px;line-height:1.8;">For non-urgent medical issues when your GP is unavailable — nights, weekends, public holidays.<br/>
+        <strong>📞 116 117</strong> — call first, they direct you to the nearest post<br/>
+        <strong>📍</strong> Casa di Comunità Napoleona, Via Napoleona 60, Como<br/>
+        <strong>🕐 Hours:</strong> Mon–Fri 19:00–08:00 · Sat, Sun &amp; holidays open 24h<br/>
+        <span style="font-size:12px;color:#666;">Multilingual phone interpretation available · Free for all patients</span></div>
+      </div>
+      <ul class="guide-list" style="display:none;">
+      </ul>
+    </div>
+  </div>
+
+</div><!-- /container -->
+</div><!-- /lang-en -->
+
+
+<!-- ═══════════════════ ITALIANO ═══════════════════ -->
+<div class="lang-section" id="lang-it">
+<div class="container">
+
+  <div class="section">
+    <div class="section-head open" onclick="toggle(this)">
+      <span class="s-icon">👋</span><h2>Benvenuti a Luminor 8</h2><span class="chevron">▾</span>
+    </div>
+    <div class="section-body open">
+      <p style="font-size:15px;line-height:1.8;color:#444;">Benvenuti! Siamo felici di avervi come ospiti a Como. <strong>Luminor 8</strong> è un appartamento di nuova costruzione di 110 m² nel cuore della città, con design contemporaneo, due camere, due bagni, due terrazzi e parcheggio coperto per due auto. Questa guida contiene tutto ciò che vi serve per un soggiorno perfetto.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head open" onclick="toggle(this)">
+      <span class="s-icon">🚗</span><h2>Arrivo e Parcheggio</h2><span class="chevron">▾</span>
+    </div>
+    <div class="section-body open">
+      <div class="address-box">
+        <div class="addr-label">🏠 Indirizzo appartamento</div>
+        <div class="addr-val">Via Viganò 8, Como</div>
+        <div class="addr-note">Indirizzo ufficiale dell'appartamento</div>
+      </div>
+      <div class="address-box" style="margin-top:10px;">
+        <div class="addr-label">🚗 GPS / Navigatore — usare questo in auto</div>
+        <div class="addr-val">Via Magenta 33, Como</div>
+        <div class="addr-note">Questo indirizzo è di fronte al cancello carrabile di ingresso</div>
+      </div>
+      <ul class="guide-list" style="margin-top:14px;">
+        <li>Il cancello di ingresso si apre con il <strong>telecomando</strong> consegnato al check-in.</li>
+        <li>I due garage coperti si trovano al <strong>livello -1</strong>, affiancati, ognuno con la propria basculante.</li>
+        <li>Verrà assegnato uno o due posti garage in base alla prenotazione. Comunicare in anticipo se si ha una sola auto.</li>
+        <li><strong>Veicoli fino a 4,7 m di lunghezza:</strong> la basculante si chiude completamente. <strong>Oltre i 4,7 m:</strong> la basculante potrebbe non chiudersi del tutto — non ci sono problemi: il palazzo è sicuro e si può lasciare aperta senza alcuna preoccupazione.</li>
+      </ul>
+      <a class="link-row" href="https://maps.google.com/?q=Via+Magenta+33,+Como" target="_blank">
+        <span class="link-icon">🗺️</span><span class="link-label">Apri in Google Maps</span><span class="arrow">→</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head" onclick="toggle(this)">
+      <span class="s-icon">🔑</span><h2>Check-in e Check-out</h2><span class="chevron">▾</span>
+    </div>
+    <div class="section-body">
+      <ul class="guide-list">
+        <li><strong>Check-in:</strong> dalle 15:00. Check-in anticipato possibile su richiesta.</li>
+        <li><strong>Check-out:</strong> entro le 11:00. Check-out posticipato soggetto a disponibilità.</li>
+        <li>Il check-in avviene <strong>di persona</strong> oppure tramite <strong>key box</strong> — la modalità verrà comunicata prima dell'arrivo.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head" onclick="toggle(this)">
+      <span class="s-icon">📋</span><h2>Regole della Casa</h2><span class="chevron">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="rules-grid">
+        <div class="rule-card"><span class="r-icon">👥</span><div class="r-text"><strong>Max 6 ospiti.</strong> Solo ospiti registrati possono pernottare.</div></div>
+        <div class="rule-card"><span class="r-icon">🚭</span><div class="r-text"><strong>Vietato fumare</strong> ovunque, terrazzi inclusi.</div></div>
+        <div class="rule-card"><span class="r-icon">🎉</span><div class="r-text"><strong>Vietati feste ed eventi.</strong> Silenzio dalle 22:00 alle 08:00.</div></div>
+        <div class="rule-card"><span class="r-icon">🐾</span><div class="r-text"><strong>Animali non ammessi</strong> senza accordo scritto preventivo.</div></div>
+        <div class="rule-card"><span class="r-icon">👟</span><div class="r-text"><strong>Scarpe:</strong> toglierle all'ingresso oppure assicurarsi che siano ben pulite prima di entrare.</div></div>
+        <div class="rule-card"><span class="r-icon">🗑️</span><div class="r-text"><strong>Raccolta differenziata</strong> obbligatoria. Istruzioni in cucina.</div></div>
+        <div class="rule-card"><span class="r-icon">🛠️</span><div class="r-text"><strong>Segnalare subito</strong> qualsiasi danno — apprezziamo la correttezza.</div></div>
+        <div class="rule-card"><span class="r-icon">🧹</span><div class="r-text"><strong>Al check-out:</strong> restituite solo le chiavi — è tutto ciò che chiediamo. Riordino e rifiuti sono un gentile gesto ma non richiesti. Alle pulizie pensa il nostro team.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head" onclick="toggle(this)">
+      <span class="s-icon">🏠</span><h2>L'Appartamento</h2><span class="chevron">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="sub-head">Posti letto</div>
+      <div class="amenity-grid">
+        <div class="amenity-pill"><span>🛏️</span> Letto king-size</div>
+        <div class="amenity-pill"><span>🛏️</span> 2 Letti singoli</div>
+        <div class="amenity-pill"><span>🛋️</span> Divano letto (5°–6° ospite)</div>
+        <div class="amenity-pill"><span>👶</span> Lettino su richiesta</div>
+      </div>
+      <div class="sub-head">Comfort e tecnologia</div>
+      <div class="amenity-grid">
+        <div class="amenity-pill"><span>🌡️</span> Riscaldamento a pavimento</div>
+        <div class="amenity-pill"><span>❄️</span> Climatizzazione</div>
+        <div class="amenity-pill"><span>🌬️</span> VMC aria fresca</div>
+        <div class="amenity-pill"><span>📶</span> Wi-Fi fibra 1 Gbps</div>
+        <div class="amenity-pill"><span>📺</span> Smart TV</div>
+        <div class="amenity-pill"><span>🛗</span> Ascensore</div>
+      </div>
+      <div class="sub-head">Cucina</div>
+      <div class="amenity-grid">
+        <div class="amenity-pill"><span>🍳</span> Piano cottura a induzione</div>
+        <div class="amenity-pill"><span>🥘</span> Forno</div>
+        <div class="amenity-pill"><span>🍽️</span> Lavastoviglie</div>
+        <div class="amenity-pill"><span>📦</span> Microonde</div>
+        <div class="amenity-pill"><span>🚫</span> Senza gas</div>
+      </div>
+      <div class="sub-head">Esterno</div>
+      <div class="amenity-grid">
+        <div class="amenity-pill"><span>🌿</span> 2 Terrazzi</div>
+        <div class="amenity-pill"><span>🚗</span> 2 Garage coperti</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head" onclick="toggle(this)">
+      <span class="s-icon">🚆</span><h2>Come Spostarsi</h2><span class="chevron">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="sub-head">🚂 Stazioni ferroviarie</div>
+      <ul class="guide-list">
+        <li><strong>Como San Giovanni (Trenitalia)</strong> — stazione principale, 15 min a piedi. Treni per <strong>Milano Centrale ~40 min</strong>.</li>
+        <li><strong>Como Lago (Trenord)</strong> — stazione sul lago, 20 min a piedi. Treni per <strong>Milano Cadorna ~1 h</strong>.</li>
+      </ul>
+      <a class="link-row" href="https://www.trenitalia.com" target="_blank"><span class="link-icon">🚄</span><span class="link-label">Trenitalia</span><span class="arrow">→</span></a>
+      <a class="link-row" href="https://www.trenord.it" target="_blank"><span class="link-icon">🚆</span><span class="link-label">Trenord</span><span class="arrow">→</span></a>
+      <div class="sub-head">🚌 Bus e Taxi</div>
+      <ul class="guide-list">
+        <li>ASF Autolinee — fermata a ~2 min a piedi dall'appartamento.</li>
+        <li><strong>Radio Taxi Como:</strong> +39 031 26.26.26 · App: itTaxi, FREE NOW</li>
+      </ul>
+      <a class="link-row" href="https://www.asfautolinee.it" target="_blank"><span class="link-icon">🚌</span><span class="link-label">ASF Autolinee — orari bus</span><span class="arrow">→</span></a>
+      <div class="sub-head">⛵ Traghetti sul Lago</div>
+      <a class="link-row" href="https://www.navigazionelaghi.it" target="_blank"><span class="link-icon">⛴️</span><span class="link-label">Navigazione Laghi — orari e tariffe</span><span class="arrow">→</span></a>
+      <div class="sub-head">🚡 Funicolare Como–Brunate</div>
+      <ul class="guide-list"><li>7 minuti da Piazza De Gasperi fino a Brunate — panorami straordinari su lago e Alpi.</li></ul>
+      <a class="link-row" href="https://www.funicolarecomo.it" target="_blank"><span class="link-icon">🚡</span><span class="link-label">Funicolare Como–Brunate</span><span class="arrow">→</span></a>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head" onclick="toggle(this)">
+      <span class="s-icon">🍽️</span><h2>Ristoranti e Bar</h2><span class="chevron">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="sub-head">Vicino all'appartamento (5–10 min a piedi)</div>
+      <ul class="guide-list">
+        <li><strong>Ristorante Sociale</strong> — cucina lombarda tradizionale, ottimo rapporto qualità-prezzo</li>
+        <li><strong>Trattoria dei Combattenti</strong> — cucina casalinga locale</li>
+        <li><strong>Tira Mola Meseda</strong> — trattoria di quartiere vivace, ottimo cibo e bella atmosfera</li>
+        <li><strong>Er Più</strong> — popolare punto di riferimento della zona</li>
+        <li><strong>Bar Monti</strong> — ottimo aperitivo</li>
+        <li><strong>Pasticceria Vago</strong> (Via Leoni) — colazione e pasticceria eccellenti, un'istituzione comasca</li>
+        <li><strong>Granmercato</strong> — supermercato a 2 min a piedi</li>
+      </ul>
+      <div class="sub-head">Centro e lungolago (15 min a piedi)</div>
+      <ul class="guide-list">
+        <li><strong>Ristorante Barchetta</strong> — cena elegante sul lago</li>
+        <li><strong>Osteria del Gallo</strong> — enoteca con piatti tipici</li>
+        <li><strong>Il Solito Posto</strong> — ottimi primi e specialità regionali</li>
+        <li><strong>10 Nodi</strong> — ottimo pesce fresco e frutti di mare, consigliato</li>
+        <li><strong>Ristorante Navedano</strong> — cucina raffinata in un parco</li>
+      </ul>
+      <a class="link-row" href="https://www.thefork.it" target="_blank"><span class="link-icon">📅</span><span class="link-label">TheFork — prenotazioni ristoranti</span><span class="arrow">→</span></a>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head" onclick="toggle(this)">
+      <span class="s-icon">🏞️</span><h2>Cosa Vedere — Lago di Como</h2><span class="chevron">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="sub-head">In città</div>
+      <ul class="guide-list">
+        <li><strong>Duomo di Como</strong> — ingresso gratuito, splendida facciata gotico-rinascimentale</li>
+        <li><strong>Villa Olmo</strong> — villa neoclassica con giardini sul lago</li>
+        <li><strong>Passeggiata a lago</strong> — 5 km di promenade panoramica</li>
+        <li><strong>Brunate</strong> — raggiungibile in funicolare, panorami e sentieri</li>
+      </ul>
+      <div class="sub-head">Attrazioni principali sul lago</div>
+      <ul class="guide-list">
+        <li><strong>Villa del Balbianello</strong> (Lenno) — location di James Bond e Star Wars. <em>Prenotazione obbligatoria.</em></li>
+      </ul>
+      <a class="link-row" href="https://www.fondoambiente.it/luoghi/villa-del-balbianello" target="_blank"><span class="link-icon">🏰</span><span class="link-label">Villa del Balbianello — prenotazione FAI</span><span class="arrow">→</span></a>
+      <ul class="guide-list" style="margin-top:8px;">
+        <li><strong>Villa Carlotta</strong> (Tremezzina) — giardini botanici e arte. <em>Prenotazione consigliata.</em></li>
+      </ul>
+      <a class="link-row" href="https://www.villacarlotta.it" target="_blank"><span class="link-icon">🌸</span><span class="link-label">Villa Carlotta — biglietti e info</span><span class="arrow">→</span></a>
+      <ul class="guide-list" style="margin-top:8px;">
+        <li><strong>Bellagio</strong> — la "Perla del Lago", 1 h in traghetto da Como</li>
+        <li><strong>Varenna</strong> — borgo medievale, ottima per una gita</li>
+        <li><strong>Menaggio</strong> — vivace cittadina con spiagge sulla riva ovest</li>
+      </ul>
+      <a class="link-row" href="https://www.lakecomo.is/events" target="_blank"><span class="link-icon">🗓️</span><span class="link-label">Calendario eventi Lago di Como</span><span class="arrow">→</span></a>
+      <a class="link-row" href="https://www.visitcomo.eu" target="_blank"><span class="link-icon">🌐</span><span class="link-label">Visit Como — turismo ufficiale</span><span class="arrow">→</span></a>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head" onclick="toggle(this)">
+      <span class="s-icon">🆘</span><h2>Numeri di Emergenza</h2><span class="chevron">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="emg-grid">
+        <div class="emg-card red"><span class="emg-icon">🚨</span><div class="emg-num">112</div><div class="emg-lbl">Emergenza generale</div></div>
+        <div class="emg-card blue"><span class="emg-icon">🚑</span><div class="emg-num">118</div><div class="emg-lbl">Emergenza medica</div></div>
+        <div class="emg-card red"><span class="emg-icon">🚒</span><div class="emg-num">115</div><div class="emg-lbl">Vigili del fuoco</div></div>
+        <div class="emg-card blue"><span class="emg-icon">👮</span><div class="emg-num">112</div><div class="emg-lbl">Carabinieri</div></div>
+      </div>
+      <ul class="guide-list" style="margin-top:14px;">
+        <li><strong>Ospedale Sant'Anna (Pronto Soccorso)</strong> — Via Ravona 20, San Fermo della Battaglia · ~10 min in auto · Ospedale pubblico</li>
+        <li><strong>Ospedale Valduce (Pronto Soccorso)</strong> — Via Dante Alighieri 11, Como · ~5 min in auto · Tel PS: 031 324376</li>
+        <li><strong>Host:</strong> contattare tramite Airbnb o Booking</li>
+      </ul>
+      <div style="margin-top:12px;background:#EFF4FD;border:1px solid #C6D6F5;border-radius:10px;padding:14px 16px;">
+        <div style="font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:#1A5276;font-weight:600;margin-bottom:8px;">🩺 Guardia Medica (Continuità Assistenziale) — ASST Lariana</div>
+        <div style="font-size:13.5px;line-height:1.8;">Per problemi medici non urgenti quando il medico di base non è disponibile — notti, weekend e festivi.<br/>
+        <strong>📞 116 117</strong> — chiamare prima, la centrale smista alla sede più vicina<br/>
+        <strong>📍</strong> Casa di Comunità Napoleona, Via Napoleona 60, Como<br/>
+        <strong>🕐 Orari:</strong> Lun–Ven 19:00–08:00 · Sab, Dom e festivi H24<br/>
+        <span style="font-size:12px;color:#666;">Servizio di interpretariato telefonico disponibile · Gratuito per tutti i pazienti</span></div>
+      </div>
+      <ul class="guide-list" style="display:none;">
+      </ul>
+    </div>
+  </div>
+
+</div></div><!-- /lang-it -->
+
+
+<!-- ═══════════════════ DEUTSCH ═══════════════════ -->
+<div class="lang-section" id="lang-de">
+<div class="container">
+  <div class="section"><div class="section-head open" onclick="toggle(this)"><span class="s-icon">👋</span><h2>Willkommen in Luminor 8</h2><span class="chevron">▾</span></div>
+  <div class="section-body open"><p style="font-size:15px;line-height:1.8;color:#444;">Herzlich willkommen! Wir freuen uns, Sie als Gast in Como begrüssen zu dürfen. <strong>Luminor 8</strong> ist eine brandneue 110 m² Wohnung im Herzen der Stadt mit modernem Design, zwei Schlafzimmern, zwei Bädern, zwei Terrassen und überdachten Parkplätzen für zwei Fahrzeuge.</p></div></div>
+
+  <div class="section"><div class="section-head open" onclick="toggle(this)"><span class="s-icon">🚗</span><h2>Anreise &amp; Parken</h2><span class="chevron">▾</span></div>
+  <div class="section-body open">
+    <div class="address-box"><div class="addr-label">🏠 Wohnungsadresse</div><div class="addr-val">Via Viganò 8, Como</div><div class="addr-note">Offizielle Adresse der Wohnung</div></div>
+    <div class="address-box" style="margin-top:10px;"><div class="addr-label">🚗 Navi / GPS — diese Adresse für die Anfahrt verwenden</div><div class="addr-val">Via Magenta 33, Como</div><div class="addr-note">Diese Adresse liegt direkt gegenüber dem Einfahrtstor</div></div>
+    <ul class="guide-list" style="margin-top:14px;">
+      <li>Das Einfahrtstor wird mit der <strong>Fernbedienung</strong> geöffnet, die beim Check-in ausgehändigt wird.</li>
+      <li>Die zwei überdachten Garagen befinden sich auf <strong>Ebene -1</strong>, nebeneinander, jede mit eigenem Kipptor.</li>
+      <li><strong>Fahrzeuglänge bis 4,7 m:</strong> Das Kipptor schließt vollständig. <strong>Über 4,7 m:</strong> Das Tor schließt möglicherweise nicht vollständig — kein Problem, das Gebäude ist sicher und das Tor kann bedenkenlos offen bleiben.</li>
+    </ul>
+    <a class="link-row" href="https://maps.google.com/?q=Via+Magenta+33,+Como" target="_blank"><span class="link-icon">🗺️</span><span class="link-label">In Google Maps öffnen</span><span class="arrow">→</span></a>
+  </div></div>
+
+  <div class="section"><div class="section-head" onclick="toggle(this)"><span class="s-icon">🔑</span><h2>Check-in &amp; Check-out</h2><span class="chevron">▾</span></div>
+  <div class="section-body"><ul class="guide-list">
+    <li><strong>Check-in:</strong> ab 15:00 Uhr. Früherer Check-in auf Anfrage.</li>
+    <li><strong>Check-out:</strong> bis 11:00 Uhr. Später Check-out nach Verfügbarkeit.</li>
+    <li>Check-in erfolgt <strong>persönlich</strong> oder per <strong>Schlüsselbox</strong> — die Methode wird vor Ankunft mitgeteilt.</li>
+  </ul></div></div>
+
+  <div class="section"><div class="section-head" onclick="toggle(this)"><span class="s-icon">📋</span><h2>Hausregeln</h2><span class="chevron">▾</span></div>
+  <div class="section-body"><div class="rules-grid">
+    <div class="rule-card"><span class="r-icon">👥</span><div class="r-text"><strong>Max. 6 Gäste.</strong> Nur angemeldete Gäste dürfen übernachten.</div></div>
+    <div class="rule-card"><span class="r-icon">🚭</span><div class="r-text"><strong>Rauchen verboten</strong> — auch auf den Terrassen.</div></div>
+    <div class="rule-card"><span class="r-icon">🎉</span><div class="r-text"><strong>Keine Partys.</strong> Ruhezeiten 22:00–08:00 Uhr.</div></div>
+    <div class="rule-card"><span class="r-icon">🐾</span><div class="r-text"><strong>Keine Haustiere</strong> ohne schriftliche Vereinbarung.</div></div>
+    <div class="rule-card"><span class="r-icon">👟</span><div class="r-text"><strong>Schuhe:</strong> bitte am Eingang ausziehen oder sicherstellen, dass sie sauber sind.</div></div>
+    <div class="rule-card"><span class="r-icon">🗑️</span><div class="r-text"><strong>Mülltrennung</strong> beachten. Anleitung in der Küche.</div></div>
+    <div class="rule-card"><span class="r-icon">🧹</span><div class="r-text"><strong>Beim Check-out:</strong> einfach die Schlüssel zurückgeben — mehr verlangen wir nicht. Aufräumen oder Müll entsorgen ist nett, aber nicht nötig. Unser Reinigungsteam kümmert sich um alles.</div></div>
+  </div></div></div>
+
+  <div class="section"><div class="section-head" onclick="toggle(this)"><span class="s-icon">🚆</span><h2>Mobilität</h2><span class="chevron">▾</span></div>
+  <div class="section-body">
+    <div class="sub-head">🚂 Bahnhöfe</div>
+    <ul class="guide-list">
+      <li><strong>Como San Giovanni (Trenitalia)</strong> — 15 Min. zu Fuss. Züge nach <strong>Mailand Centrale ~40 Min.</strong></li>
+      <li><strong>Como Lago (Trenord)</strong> — 20 Min. zu Fuss. Züge nach <strong>Mailand Cadorna ~1 Std.</strong></li>
+    </ul>
+    <a class="link-row" href="https://www.trenitalia.com" target="_blank"><span class="link-icon">🚄</span><span class="link-label">Trenitalia</span><span class="arrow">→</span></a>
+    <a class="link-row" href="https://www.trenord.it" target="_blank"><span class="link-icon">🚆</span><span class="link-label">Trenord</span><span class="arrow">→</span></a>
+    <div class="sub-head">🚌 Bus &amp; Taxi</div>
+    <ul class="guide-list"><li>Radio Taxi Como: +39 031 26.26.26 · Apps: itTaxi, FREE NOW</li></ul>
+    <a class="link-row" href="https://www.asfautolinee.it" target="_blank"><span class="link-icon">🚌</span><span class="link-label">ASF Autolinee</span><span class="arrow">→</span></a>
+    <div class="sub-head">⛵ Seefähren &amp; 🚡 Standseilbahn</div>
+    <a class="link-row" href="https://www.navigazionelaghi.it" target="_blank"><span class="link-icon">⛴️</span><span class="link-label">Navigazione Laghi — Fahrpläne</span><span class="arrow">→</span></a>
+    <a class="link-row" href="https://www.funicolarecomo.it" target="_blank"><span class="link-icon">🚡</span><span class="link-label">Standseilbahn Como–Brunate</span><span class="arrow">→</span></a>
+  </div></div>
+
+  <div class="section"><div class="section-head" onclick="toggle(this)"><span class="s-icon">🍽️</span><h2>Restaurants &amp; Bars</h2><span class="chevron">▾</span></div>
+  <div class="section-body">
+    <div class="sub-head">In der Nähe (5–10 Min.)</div>
+    <ul class="guide-list">
+      <li><strong>Ristorante Sociale</strong> — traditionelle lombardische Küche</li>
+      <li><strong>Tira Mola Meseda</strong> — lebhaftes Quartiersrestaurant, ausgezeichnetes Essen</li>
+      <li><strong>Er Più</strong> — beliebter Treffpunkt im Viertel</li>
+      <li><strong>Bar Monti</strong> — hervorragendes Aperitivo</li>
+      <li><strong>Pasticceria Vago</strong> (Via Leoni) — erstklassiges Frühstück und Gebäck</li>
+    </ul>
+    <div class="sub-head">Stadtzentrum &amp; Seepromenade (15 Min.)</div>
+    <ul class="guide-list">
+      <li><strong>Ristorante Barchetta</strong> — elegantes Dining direkt am See</li>
+      <li><strong>Osteria del Gallo</strong> — Weinbar mit regionalen Gerichten</li>
+      <li><strong>Il Solito Posto</strong> — ausgezeichnete Pasta und Spezialitäten</li>
+      <li><strong>10 Nodi</strong> — frischer Fisch und Meeresfrüchte, sehr empfehlenswert</li>
+    </ul>
+    <a class="link-row" href="https://www.thefork.it" target="_blank"><span class="link-icon">📅</span><span class="link-label">TheFork — Restaurantreservierungen</span><span class="arrow">→</span></a>
+  </div></div>
+
+  <div class="section"><div class="section-head" onclick="toggle(this)"><span class="s-icon">🏞️</span><h2>Sehenswürdigkeiten</h2><span class="chevron">▾</span></div>
+  <div class="section-body">
+    <ul class="guide-list">
+      <li><strong>Dom von Como</strong> — kostenloser Eintritt</li>
+      <li><strong>Brunate</strong> — per Standseilbahn, Panoramablick</li>
+      <li><strong>Bellagio</strong> — "Perle des Sees", 1 Std. per Fähre</li>
+      <li><strong>Varenna</strong> — mittelalterliches Dorf</li>
+    </ul>
+    <a class="link-row" href="https://www.fondoambiente.it/luoghi/villa-del-balbianello" target="_blank"><span class="link-icon">🏰</span><span class="link-label">Villa del Balbianello — Buchung</span><span class="arrow">→</span></a>
+    <a class="link-row" href="https://www.villacarlotta.it" target="_blank"><span class="link-icon">🌸</span><span class="link-label">Villa Carlotta — Tickets</span><span class="arrow">→</span></a>
+    <a class="link-row" href="https://www.lakecomo.is/events" target="_blank"><span class="link-icon">🗓️</span><span class="link-label">Events am Comer See</span><span class="arrow">→</span></a>
+    <a class="link-row" href="https://www.visitcomo.eu" target="_blank"><span class="link-icon">🌐</span><span class="link-label">Visit Como</span><span class="arrow">→</span></a>
+  </div></div>
+
+  <div class="section"><div class="section-head" onclick="toggle(this)"><span class="s-icon">🆘</span><h2>Notfallnummern</h2><span class="chevron">▾</span></div>
+  <div class="section-body">
+    <div class="emg-grid">
+      <div class="emg-card red"><span class="emg-icon">🚨</span><div class="emg-num">112</div><div class="emg-lbl">Notruf</div></div>
+      <div class="emg-card blue"><span class="emg-icon">🚑</span><div class="emg-num">118</div><div class="emg-lbl">Krankenwagen</div></div>
+      <div class="emg-card red"><span class="emg-icon">🚒</span><div class="emg-num">115</div><div class="emg-lbl">Feuerwehr</div></div>
+    </div>
+    <ul class="guide-list" style="margin-top:12px;">
+      <li><strong>Ospedale Sant'Anna (Notaufnahme)</strong> — Via Ravona 20, San Fermo della Battaglia · ~10 Min. · Öffentliches Krankenhaus</li>
+      <li><strong>Ospedale Valduce (Notaufnahme)</strong> — Via Dante Alighieri 11, Como · ~5 Min. · Tel PS: 031 324376</li>
+    </ul>
+    <div style="margin-top:12px;background:#EFF4FD;border:1px solid #C6D6F5;border-radius:10px;padding:14px 16px;">
+      <div style="font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:#1A5276;font-weight:600;margin-bottom:8px;">🩺 Ärztlicher Bereitschaftsdienst (Guardia Medica) — ASST Lariana</div>
+      <div style="font-size:13.5px;line-height:1.8;">Für nicht dringende medizinische Fragen außerhalb der Praxisöffnungszeiten.<br/>
+      <strong>📞 116 117</strong> — anrufen, die Zentrale leitet weiter<br/>
+      <strong>📍</strong> Via Napoleona 60, Como<br/>
+      <strong>🕐</strong> Mo–Fr 19:00–08:00 · Sa, So &amp; Feiertage 24h<br/>
+      <span style="font-size:12px;color:#666;">Telefonische Sprachmittlung verfügbar · Kostenlos für alle Patienten</span></div>
+    </div>
+  </div></div>
+</div></div><!-- /lang-de -->
+
+
+<!-- ═══════════════════ FRANÇAIS ═══════════════════ -->
+<div class="lang-section" id="lang-fr">
+<div class="container">
+  <div class="section"><div class="section-head open" onclick="toggle(this)"><span class="s-icon">👋</span><h2>Bienvenue à Luminor 8</h2><span class="chevron">▾</span></div>
+  <div class="section-body open"><p style="font-size:15px;line-height:1.8;color:#444;">Bienvenue ! Nous sommes ravis de vous accueillir à Côme. <strong>Luminor 8</strong> est un appartement tout neuf de 110 m² au cœur de la ville, avec un design contemporain, deux chambres, deux salles de bain, deux terrasses et un garage couvert pour deux voitures.</p></div></div>
+
+  <div class="section"><div class="section-head open" onclick="toggle(this)"><span class="s-icon">🚗</span><h2>Arrivée &amp; Stationnement</h2><span class="chevron">▾</span></div>
+  <div class="section-body open">
+    <div class="address-box"><div class="addr-label">🏠 Adresse de l'appartement</div><div class="addr-val">Via Viganò 8, Como</div><div class="addr-note">Adresse officielle de l'appartement</div></div>
+    <div class="address-box" style="margin-top:10px;"><div class="addr-label">🚗 GPS / Navigation — utiliser cette adresse en voiture</div><div class="addr-val">Via Magenta 33, Como</div><div class="addr-note">Cette adresse est juste en face du portail d'entrée carrossable</div></div>
+    <ul class="guide-list" style="margin-top:14px;">
+      <li>Le portail s'ouvre avec la <strong>télécommande</strong> remise lors du check-in.</li>
+      <li>Les deux garages couverts se trouvent au <strong>niveau -1</strong>, côte à côte, chacun avec sa propre porte basculante.</li>
+      <li><strong>Véhicules jusqu'à 4,7 m :</strong> la porte se ferme complètement. <strong>Au-delà de 4,7 m :</strong> la porte pourrait ne pas se fermer entièrement — aucun problème, le bâtiment est sécurisé et laisser la porte entrouverte est parfaitement sûr.</li>
+    </ul>
+    <a class="link-row" href="https://maps.google.com/?q=Via+Magenta+33,+Como" target="_blank"><span class="link-icon">🗺️</span><span class="link-label">Ouvrir dans Google Maps</span><span class="arrow">→</span></a>
+  </div></div>
+
+  <div class="section"><div class="section-head" onclick="toggle(this)"><span class="s-icon">🔑</span><h2>Check-in &amp; Check-out</h2><span class="chevron">▾</span></div>
+  <div class="section-body"><ul class="guide-list">
+    <li><strong>Arrivée :</strong> à partir de 15h00. Arrivée anticipée sur demande.</li>
+    <li><strong>Départ :</strong> avant 11h00. Départ tardif selon disponibilité.</li>
+    <li>Le check-in se fait <strong>en personne</strong> ou via une <strong>boîte à clés</strong> — la modalité sera confirmée avant votre arrivée.</li>
+  </ul></div></div>
+
+  <div class="section"><div class="section-head" onclick="toggle(this)"><span class="s-icon">📋</span><h2>Règles de la Maison</h2><span class="chevron">▾</span></div>
+  <div class="section-body"><div class="rules-grid">
+    <div class="rule-card"><span class="r-icon">👥</span><div class="r-text"><strong>6 voyageurs max.</strong> Seuls les voyageurs enregistrés peuvent séjourner.</div></div>
+    <div class="rule-card"><span class="r-icon">🚭</span><div class="r-text"><strong>Interdit de fumer</strong> partout, terrasses comprises.</div></div>
+    <div class="rule-card"><span class="r-icon">🎉</span><div class="r-text"><strong>Pas de fêtes.</strong> Heures calmes 22h00–08h00.</div></div>
+    <div class="rule-card"><span class="r-icon">🐾</span><div class="r-text"><strong>Animaux non admis</strong> sans accord écrit.</div></div>
+    <div class="rule-card"><span class="r-icon">👟</span><div class="r-text"><strong>Chaussures :</strong> les retirer à l'entrée ou s'assurer qu'elles sont bien propres avant d'entrer.</div></div>
+    <div class="rule-card"><span class="r-icon">🗑️</span><div class="r-text"><strong>Tri sélectif</strong> obligatoire. Instructions dans la cuisine.</div></div>
+    <div class="rule-card"><span class="r-icon">🧹</span><div class="r-text"><strong>Au départ :</strong> rendez simplement les clés — c'est tout ce que nous demandons. Ranger ou sortir les poubelles est un geste sympa mais absolument pas obligatoire. Notre équipe s'occupe du reste.</div></div>
+  </div></div></div>
+
+  <div class="section"><div class="section-head" onclick="toggle(this)"><span class="s-icon">🚆</span><h2>Se Déplacer</h2><span class="chevron">▾</span></div>
+  <div class="section-body">
+    <div class="sub-head">🚂 Gares</div>
+    <ul class="guide-list">
+      <li><strong>Como San Giovanni (Trenitalia)</strong> — 15 min à pied. Trains pour <strong>Milan Centrale ~40 min</strong>.</li>
+      <li><strong>Como Lago (Trenord)</strong> — 20 min à pied. Trains pour <strong>Milan Cadorna ~1 h</strong>.</li>
+    </ul>
+    <a class="link-row" href="https://www.trenitalia.com" target="_blank"><span class="link-icon">🚄</span><span class="link-label">Trenitalia</span><span class="arrow">→</span></a>
+    <a class="link-row" href="https://www.trenord.it" target="_blank"><span class="link-icon">🚆</span><span class="link-label">Trenord</span><span class="arrow">→</span></a>
+    <div class="sub-head">🚌 Bus, Taxi &amp; Ferries</div>
+    <ul class="guide-list"><li>Radio Taxi Como : +39 031 26.26.26 · Apps : itTaxi, FREE NOW</li></ul>
+    <a class="link-row" href="https://www.asfautolinee.it" target="_blank"><span class="link-icon">🚌</span><span class="link-label">ASF Autolinee</span><span class="arrow">→</span></a>
+    <a class="link-row" href="https://www.navigazionelaghi.it" target="_blank"><span class="link-icon">⛴️</span><span class="link-label">Navigazione Laghi — ferries lac de Côme</span><span class="arrow">→</span></a>
+    <a class="link-row" href="https://www.funicolarecomo.it" target="_blank"><span class="link-icon">🚡</span><span class="link-label">Funiculaire Côme–Brunate</span><span class="arrow">→</span></a>
+  </div></div>
+
+  <div class="section"><div class="section-head" onclick="toggle(this)"><span class="s-icon">🍽️</span><h2>Restaurants &amp; Bars</h2><span class="chevron">▾</span></div>
+  <div class="section-body">
+    <div class="sub-head">À proximité (5–10 min)</div>
+    <ul class="guide-list">
+      <li><strong>Ristorante Sociale</strong> — cuisine lombarde traditionnelle</li>
+      <li><strong>Tira Mola Meseda</strong> — trattoria de quartier animée, excellente cuisine</li>
+      <li><strong>Er Più</strong> — spot de quartier très apprécié</li>
+      <li><strong>Bar Monti</strong> — excellent apéritif</li>
+      <li><strong>Pasticceria Vago</strong> (Via Leoni) — petit-déjeuner et pâtisseries exceptionnels</li>
+      <li><strong>Granmercato</strong> — supermarché à 2 min</li>
+    </ul>
+    <div class="sub-head">Centre-ville &amp; bord du lac (15 min)</div>
+    <ul class="guide-list">
+      <li><strong>Ristorante Barchetta</strong> — dîner élégant au bord du lac</li>
+      <li><strong>Osteria del Gallo</strong> — bar à vins et plats régionaux</li>
+      <li><strong>Il Solito Posto</strong> — excellentes pâtes</li>
+      <li><strong>10 Nodi</strong> — poisson frais et fruits de mer, très recommandé</li>
+    </ul>
+    <a class="link-row" href="https://www.thefork.it" target="_blank"><span class="link-icon">📅</span><span class="link-label">TheFork — réservations restaurants</span><span class="arrow">→</span></a>
+  </div></div>
+
+  <div class="section"><div class="section-head" onclick="toggle(this)"><span class="s-icon">🏞️</span><h2>À Voir — Lac de Côme</h2><span class="chevron">▾</span></div>
+  <div class="section-body">
+    <ul class="guide-list">
+      <li><strong>Cathédrale de Côme</strong> — entrée gratuite</li>
+      <li><strong>Brunate</strong> — via funiculaire, vue panoramique</li>
+      <li><strong>Bellagio</strong> — "Perle du Lac", 1 h en ferry</li>
+      <li><strong>Varenna</strong> — village médiéval charmant</li>
+    </ul>
+    <a class="link-row" href="https://www.fondoambiente.it/luoghi/villa-del-balbianello" target="_blank"><span class="link-icon">🏰</span><span class="link-label">Villa del Balbianello — réservation</span><span class="arrow">→</span></a>
+    <a class="link-row" href="https://www.villacarlotta.it" target="_blank"><span class="link-icon">🌸</span><span class="link-label">Villa Carlotta — billets</span><span class="arrow">→</span></a>
+    <a class="link-row" href="https://www.lakecomo.is/events" target="_blank"><span class="link-icon">🗓️</span><span class="link-label">Agenda événements lac de Côme</span><span class="arrow">→</span></a>
+    <a class="link-row" href="https://www.visitcomo.eu" target="_blank"><span class="link-icon">🌐</span><span class="link-label">Visit Como — tourisme officiel</span><span class="arrow">→</span></a>
+  </div></div>
+
+  <div class="section"><div class="section-head" onclick="toggle(this)"><span class="s-icon">🆘</span><h2>Numéros d'Urgence</h2><span class="chevron">▾</span></div>
+  <div class="section-body">
+    <div class="emg-grid">
+      <div class="emg-card red"><span class="emg-icon">🚨</span><div class="emg-num">112</div><div class="emg-lbl">Urgences</div></div>
+      <div class="emg-card blue"><span class="emg-icon">🚑</span><div class="emg-num">118</div><div class="emg-lbl">SAMU</div></div>
+      <div class="emg-card red"><span class="emg-icon">🚒</span><div class="emg-num">115</div><div class="emg-lbl">Pompiers</div></div>
+    </div>
+    <ul class="guide-list" style="margin-top:12px;">
+      <li><strong>Ospedale Sant'Anna (Urgences)</strong> — Via Ravona 20, San Fermo della Battaglia · ~10 min · Hôpital public</li>
+      <li><strong>Ospedale Valduce (Urgences)</strong> — Via Dante Alighieri 11, Como · ~5 min · Tél. urgences : 031 324376</li>
+    </ul>
+    <div style="margin-top:12px;background:#EFF4FD;border:1px solid #C6D6F5;border-radius:10px;padding:14px 16px;">
+      <div style="font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:#1A5276;font-weight:600;margin-bottom:8px;">🩺 Médecin de garde (Guardia Medica) — ASST Lariana</div>
+      <div style="font-size:13.5px;line-height:1.8;">Pour les problèmes médicaux non urgents en dehors des heures de cabinet.<br/>
+      <strong>📞 116 117</strong> — appeler d'abord, la centrale vous oriente<br/>
+      <strong>📍</strong> Via Napoleona 60, Como<br/>
+      <strong>🕐</strong> Lun–Ven 19h00–08h00 · Sam, Dim &amp; jours fériés 24h/24<br/>
+      <span style="font-size:12px;color:#666;">Interprétation téléphonique disponible · Gratuit pour tous les patients</span></div>
+    </div>
+  </div></div>
+</div></div><!-- /lang-fr -->
+
+
+<!-- ═══════════════════ ESPAÑOL ═══════════════════ -->
+<div class="lang-section" id="lang-es">
+<div class="container">
+  <div class="section"><div class="section-head open" onclick="toggle(this)"><span class="s-icon">👋</span><h2>Bienvenidos a Luminor 8</h2><span class="chevron">▾</span></div>
+  <div class="section-body open"><p style="font-size:15px;line-height:1.8;color:#444;">¡Bienvenidos! Estamos encantados de tenerlos como huéspedes en Como. <strong>Luminor 8</strong> es un apartamento completamente nuevo de 110 m² en el corazón de la ciudad, con diseño contemporáneo, dos dormitorios, dos baños, dos terrazas y garaje cubierto para dos coches.</p></div></div>
+
+  <div class="section"><div class="section-head open" onclick="toggle(this)"><span class="s-icon">🚗</span><h2>Llegada &amp; Aparcamiento</h2><span class="chevron">▾</span></div>
+  <div class="section-body open">
+    <div class="address-box"><div class="addr-label">🏠 Dirección del apartamento</div><div class="addr-val">Via Viganò 8, Como</div><div class="addr-note">Dirección oficial del apartamento</div></div>
+    <div class="address-box" style="margin-top:10px;"><div class="addr-label">🚗 GPS / Navegador — usar esta dirección al conducir</div><div class="addr-val">Via Magenta 33, Como</div><div class="addr-note">Esta dirección está justo enfrente del portal de entrada para vehículos</div></div>
+    <ul class="guide-list" style="margin-top:14px;">
+      <li>El portal se abre con el <strong>mando a distancia</strong> entregado en el check-in.</li>
+      <li>Los dos garajes cubiertos están en el <strong>nivel -1</strong>, uno al lado del otro, cada uno con su propia puerta basculante.</li>
+      <li><strong>Vehículos hasta 4,7 m de longitud:</strong> la puerta cierra completamente. <strong>Más de 4,7 m:</strong> la puerta podría no cerrar del todo — no hay ningún problema, el edificio es seguro y dejarla parcialmente abierta es perfectamente seguro.</li>
+    </ul>
+    <a class="link-row" href="https://maps.google.com/?q=Via+Magenta+33,+Como" target="_blank"><span class="link-icon">🗺️</span><span class="link-label">Abrir en Google Maps</span><span class="arrow">→</span></a>
+  </div></div>
+
+  <div class="section"><div class="section-head" onclick="toggle(this)"><span class="s-icon">🔑</span><h2>Check-in &amp; Check-out</h2><span class="chevron">▾</span></div>
+  <div class="section-body"><ul class="guide-list">
+    <li><strong>Entrada:</strong> a partir de las 15:00. Entrada anticipada bajo petición.</li>
+    <li><strong>Salida:</strong> antes de las 11:00. Salida tardía sujeta a disponibilidad.</li>
+    <li>El check-in se realiza <strong>en persona</strong> o mediante <strong>caja de llaves</strong> — se confirmará el método antes de la llegada.</li>
+  </ul></div></div>
+
+  <div class="section"><div class="section-head" onclick="toggle(this)"><span class="s-icon">📋</span><h2>Normas de la Casa</h2><span class="chevron">▾</span></div>
+  <div class="section-body"><div class="rules-grid">
+    <div class="rule-card"><span class="r-icon">👥</span><div class="r-text"><strong>Máx. 6 huéspedes.</strong> Solo huéspedes registrados.</div></div>
+    <div class="rule-card"><span class="r-icon">🚭</span><div class="r-text"><strong>Prohibido fumar</strong> en todo el apartamento, incluidas terrazas.</div></div>
+    <div class="rule-card"><span class="r-icon">🎉</span><div class="r-text"><strong>Sin fiestas.</strong> Silencio 22:00–08:00.</div></div>
+    <div class="rule-card"><span class="r-icon">🐾</span><div class="r-text"><strong>No se admiten mascotas</strong> sin acuerdo escrito.</div></div>
+    <div class="rule-card"><span class="r-icon">👟</span><div class="r-text"><strong>Calzado:</strong> quitárselo en la entrada o asegurarse de que esté bien limpio antes de entrar.</div></div>
+    <div class="rule-card"><span class="r-icon">🗑️</span><div class="r-text"><strong>Reciclaje obligatorio.</strong> Instrucciones en la cocina.</div></div>
+    <div class="rule-card"><span class="r-icon">🧹</span><div class="r-text"><strong>Al salir:</strong> solo devolver las llaves — es todo lo que pedimos. Ordenar o sacar la basura es un detalle muy apreciado pero no es obligatorio. Nuestro equipo de limpieza se ocupa de todo.</div></div>
+  </div></div></div>
+
+  <div class="section"><div class="section-head" onclick="toggle(this)"><span class="s-icon">🚆</span><h2>Cómo Moverse</h2><span class="chevron">▾</span></div>
+  <div class="section-body">
+    <div class="sub-head">🚂 Estaciones de tren</div>
+    <ul class="guide-list">
+      <li><strong>Como San Giovanni (Trenitalia)</strong> — 15 min a pie. Trenes a <strong>Milán Centrale ~40 min</strong>.</li>
+      <li><strong>Como Lago (Trenord)</strong> — 20 min a pie. Trenes a <strong>Milán Cadorna ~1 h</strong>.</li>
+    </ul>
+    <a class="link-row" href="https://www.trenitalia.com" target="_blank"><span class="link-icon">🚄</span><span class="link-label">Trenitalia</span><span class="arrow">→</span></a>
+    <a class="link-row" href="https://www.trenord.it" target="_blank"><span class="link-icon">🚆</span><span class="link-label">Trenord</span><span class="arrow">→</span></a>
+    <div class="sub-head">🚌 Bus, Taxi &amp; Ferries</div>
+    <ul class="guide-list"><li>Radio Taxi Como: +39 031 26.26.26 · Apps: itTaxi, FREE NOW</li></ul>
+    <a class="link-row" href="https://www.asfautolinee.it" target="_blank"><span class="link-icon">🚌</span><span class="link-label">ASF Autolinee</span><span class="arrow">→</span></a>
+    <a class="link-row" href="https://www.navigazionelaghi.it" target="_blank"><span class="link-icon">⛴️</span><span class="link-label">Navigazione Laghi — ferries lago de Como</span><span class="arrow">→</span></a>
+    <a class="link-row" href="https://www.funicolarecomo.it" target="_blank"><span class="link-icon">🚡</span><span class="link-label">Funicular Como–Brunate</span><span class="arrow">→</span></a>
+  </div></div>
+
+  <div class="section"><div class="section-head" onclick="toggle(this)"><span class="s-icon">🍽️</span><h2>Restaurantes &amp; Bares</h2><span class="chevron">▾</span></div>
+  <div class="section-body">
+    <div class="sub-head">Cerca del apartamento (5–10 min)</div>
+    <ul class="guide-list">
+      <li><strong>Ristorante Sociale</strong> — cocina lombarda tradicional</li>
+      <li><strong>Tira Mola Meseda</strong> — trattoria de barrio animada, excelente comida</li>
+      <li><strong>Er Più</strong> — punto de encuentro popular de la zona</li>
+      <li><strong>Bar Monti</strong> — excelente aperitivo</li>
+      <li><strong>Pasticceria Vago</strong> (Via Leoni) — desayuno y repostería excepcionales</li>
+      <li><strong>Granmercato</strong> — supermercado a 2 min</li>
+    </ul>
+    <div class="sub-head">Centro y paseo del lago (15 min)</div>
+    <ul class="guide-list">
+      <li><strong>Ristorante Barchetta</strong> — cenas elegantes frente al lago</li>
+      <li><strong>Osteria del Gallo</strong> — bar de vinos y platos locales</li>
+      <li><strong>Il Solito Posto</strong> — excelentes pastas</li>
+      <li><strong>10 Nodi</strong> — pescado fresco y mariscos, muy recomendado</li>
+    </ul>
+    <a class="link-row" href="https://www.thefork.it" target="_blank"><span class="link-icon">📅</span><span class="link-label">TheFork — reservas en restaurantes</span><span class="arrow">→</span></a>
+  </div></div>
+
+  <div class="section"><div class="section-head" onclick="toggle(this)"><span class="s-icon">🏞️</span><h2>Qué Ver — Lago de Como</h2><span class="chevron">▾</span></div>
+  <div class="section-body">
+    <ul class="guide-list">
+      <li><strong>Catedral de Como (Duomo)</strong> — entrada gratuita</li>
+      <li><strong>Brunate</strong> — via funicular, vistas panorámicas</li>
+      <li><strong>Bellagio</strong> — "Perla del Lago", 1 h en ferry</li>
+      <li><strong>Varenna</strong> — pueblo medieval encantador</li>
+    </ul>
+    <a class="link-row" href="https://www.fondoambiente.it/luoghi/villa-del-balbianello" target="_blank"><span class="link-icon">🏰</span><span class="link-label">Villa del Balbianello — reserva FAI</span><span class="arrow">→</span></a>
+    <a class="link-row" href="https://www.villacarlotta.it" target="_blank"><span class="link-icon">🌸</span><span class="link-label">Villa Carlotta — entradas</span><span class="arrow">→</span></a>
+    <a class="link-row" href="https://www.lakecomo.is/events" target="_blank"><span class="link-icon">🗓️</span><span class="link-label">Agenda eventos lago de Como</span><span class="arrow">→</span></a>
+    <a class="link-row" href="https://www.visitcomo.eu" target="_blank"><span class="link-icon">🌐</span><span class="link-label">Visit Como — turismo oficial</span><span class="arrow">→</span></a>
+  </div></div>
+
+  <div class="section"><div class="section-head" onclick="toggle(this)"><span class="s-icon">🆘</span><h2>Números de Emergencia</h2><span class="chevron">▾</span></div>
+  <div class="section-body">
+    <div class="emg-grid">
+      <div class="emg-card red"><span class="emg-icon">🚨</span><div class="emg-num">112</div><div class="emg-lbl">Emergencias</div></div>
+      <div class="emg-card blue"><span class="emg-icon">🚑</span><div class="emg-num">118</div><div class="emg-lbl">Ambulancia</div></div>
+      <div class="emg-card red"><span class="emg-icon">🚒</span><div class="emg-num">115</div><div class="emg-lbl">Bomberos</div></div>
+    </div>
+    <ul class="guide-list" style="margin-top:12px;">
+      <li><strong>Ospedale Sant'Anna (Urgencias)</strong> — Via Ravona 20, San Fermo della Battaglia · ~10 min en coche · Hospital público</li>
+      <li><strong>Ospedale Valduce (Urgencias)</strong> — Via Dante Alighieri 11, Como · ~5 min · Tel. urgencias: 031 324376</li>
+    </ul>
+    <div style="margin-top:12px;background:#EFF4FD;border:1px solid #C6D6F5;border-radius:10px;padding:14px 16px;">
+      <div style="font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:#1A5276;font-weight:600;margin-bottom:8px;">🩺 Médico de guardia (Guardia Medica) — ASST Lariana</div>
+      <div style="font-size:13.5px;line-height:1.8;">Para problemas médicos no urgentes fuera del horario del médico de cabecera.<br/>
+      <strong>📞 116 117</strong> — llamar primero, la central les orienta<br/>
+      <strong>📍</strong> Via Napoleona 60, Como<br/>
+      <strong>🕐</strong> Lun–Vie 19:00–08:00 · Sáb, Dom y festivos 24h<br/>
+      <span style="font-size:12px;color:#666;">Interpretación telefónica disponible · Gratuito para todos los pacientes</span></div>
+    </div>
+  </div></div>
+</div></div><!-- /lang-es -->
+
+
+<!-- FOOTER -->
+<footer>
+  <strong>LUMINOR 8</strong> · Via Viganò 8, Como, Italy<br/>
+  Hosted by Fabio · ★ 4.89 · Guest Favourite
+</footer>
+
+<script>
+  function setLang(lang) {
+    document.querySelectorAll('.lang-section').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('#lang-bar button').forEach(btn => btn.classList.remove('active'));
+    document.getElementById('lang-' + lang).classList.add('active');
+    event.target.classList.add('active');
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+
+  function toggle(head) {
+    const body = head.nextElementSibling;
+    const isOpen = body.classList.contains('open');
+    body.classList.toggle('open', !isOpen);
+    head.classList.toggle('open', !isOpen);
+  }
+</script>
+</body>
+</html>
